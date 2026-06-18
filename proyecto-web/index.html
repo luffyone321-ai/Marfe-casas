@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>MULTICASAS MARFE </title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+scroll-behavior:smooth;
+}
+
+/* HEADER */
+header{
+background:#2a692a;
+color:rgb(248, 242, 242);
+padding:20px;
+text-align:center;
+}
+
+/* NAV */
+nav{
+background:#1e3b22;
+padding:10px;
+text-align:center;
+}
+nav a{
+color:white;
+margin:10px;
+text-decoration:none;
+font-weight:bold;
+}
+
+/* HERO */
+.hero{
+background:url('https://images.unsplash.com/photo-1503387762-592deb58ef4e') center/cover;
+color:rgb(247, 243, 243);
+padding:140px 20px;
+text-align:center;
+}
+
+/* SECCIONES */
+.section{
+padding:60px;
+text-align:center;
+}
+
+/* TARJETAS */
+.cards{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.card{
+background:#f5f0f0;
+margin:15px;
+padding:25px;
+width:260px;
+border-radius:10px;
+transition:0.4s;
+}
+
+/* GALERIA */
+.gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:20px;
+}
+
+.item{
+position:relative;
+overflow:hidden;
+border-radius:12px;
+cursor:pointer;
+}
+
+.item img{
+width:100%;
+height:230px;
+object-fit:cover;
+transition:0.4s;
+}
+
+.item:hover img{
+transform:scale(1.1);
+}
+
+.item span{
+position:absolute;
+bottom:0;
+width:100%;
+background:rgba(0,0,0,0.6);
+color:white;
+padding:10px;
+}
+
+/* MODAL */
+.modal{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.9);
+justify-content:center;
+align-items:center;
+}
+
+.modal img{
+max-width:90%;
+max-height:90%;
+}
+
+/* CONTACTO */
+.contact{
+background:#e2e8f0;
+}
+
+/* WHATSAPP */
+.whatsapp{
+position:fixed;
+bottom:20px;
+right:20px;
+background:#25D366;
+color:white;
+padding:15px;
+border-radius:50%;
+font-size:22px;
+text-decoration:none;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Multicasas Marfe</h1>
+<p>"Casas prefabricadas, drywall, electricidad y acabados"</p>
+</header>
+
+<nav>
+<a href="#">Inicio</a>
+<a href="#servicios">Servicios</a>
+<a href="#trabajos">Trabajos</a>
+<a href="#contacto">Contacto</a>
+</nav>
+
+<section class="hero">
+<h1>Construimos tus sueños</h1>
+<p>Calidad, rapidez y confianza</p>
+</section>
+
+<!-- SERVICIOS -->
+<section id="servicios" class="section">
+<h2 style="margin-bottom:10px;">Servicios</h2>
+<p style="color:#4aaa57;margin-bottom:40px;">Soluciones integrales para tu proyecto</p>
+
+<div class="cards">
+
+<div class="card premium">
+<i class="fas fa-clipboard-list icon"></i>
+<h3>Asesoría</h3>
+<p>Te acompañamos desde la idea hasta la ejecución con planificación profesional, optimizando costos y resultados.</p>
+</div>
+
+<div class="card premium">
+<i class="fas fa-hammer icon"></i>
+<h3>Construcción</h3>
+<p>Construimos casas prefabricadas y drywall con rapidez, precisión y acabados de alto nivel.</p>
+</div>
+
+<div class="card premium">
+<i class="fas fa-bolt icon"></i>
+<h3>Electricidad</h3>
+<p>Instalaciones seguras, modernas y eficientes que cumplen con estándares técnicos profesionales.</p>
+</div>
+
+<div class="card premium">
+<i class="fas fa-paint-roller icon"></i>
+<h3>Acabados</h3>
+<p>Pintura, enchapado y detalles finales que transforman tu espacio en un lugar moderno y elegante.</p>
+</div>
+
+</div>
+</section>
+
+<!-- TRABAJOS -->
+<section id="trabajos" class="section">
+<h2>Nuestros Trabajos</h2>
+<p>Proyectos reales ejecutados</p>
+
+<div class="gallery">
+
+<div class="item" onclick="openModal('imagenes de casas/imagen1.jpg')">
+<img src="imagenes-casas/imagen1.jpg.jpeg">
+<span>Casa de madera</span>
+</div>
+
+<div class="item" onclick="openModal('imagenes de casas/imagen2.jpg')">
+<img src="imagenes-casas/imagen2.jpg.jpeg">
+<span>Drywall en proceso</span>
+</div>
+
+<div class="item" onclick="openModal('imagenes de casas/imagen3.jpg')">
+<img src="imagenes-casas/imagen3.jpg.jpeg">
+<span>Casa terminada</span>
+</div>
+
+<div class="item" onclick="openModal('imagenes de casas/imagen4.jpg')">
+<img src="imagenes-casas/imagen4.jpg.jpeg">
+<span>Acabados interiores</span>
+</div>
+
+<div class="item" onclick="openModal('imagenes de casas/imagen5.jpg')">
+<img src="imagenes-casas/imagen5.jpg.jpeg">
+<span>Diseño moderno</span>
+</div>
+
+<div class="item" onclick="openModal('imagenes de casas/imagen6.jpg')">
+<img src="imagenes-casas/imagen6.jpg.jpeg">
+<span>Estructura metálica</span>
+</div>
+
+<div class="item" onclick="openModal('imagenes de casas/imagen7.jpg')">
+<img src="imagenes-casas/imagen7.jpg.jpeg">
+</div>
+
+<div class="item" onclick="openModal('imagenes de casas/imagen8.jpg')">
+<img src="imagenes-casas/imagen8.jpg.jpeg">
+</div>
+
+<div class="item" onclick="openModal('imagenes de casas/imagen9.jpg')">
+<img src="imagenes-casas/imagen9.jpg.jpeg">
+</div>
+
+<div class="item" onclick="openModal('imagenes de casas/imagen10.jpg')">
+<img src="imagenes-casas/imagen10.jpg.jpeg">
+</div>
+
+<div class="item" onclick="openModal('imagenes de casas/imagen11.jpg')">
+<img src="imagenes-casas/imagen11.jpg.jpeg">
+</div>
+
+<div class="item" onclick="openModal('imagenes de casas/imagen12.jpg')">
+<img src="imagenes-casas/imagen12.jpg.jpeg">
+</div>
+
+</div>
+</section>
+
+<section class="section" style="background:linear-gradient(135deg,#1f3d2b,#16261b);color:white;">
+    
+<h2 style="color:#c8a96a;">¿Por qué elegirnos?</h2>
+
+<p style="max-width:700px;margin:auto;font-size:18px;line-height:1.6;color:#ddd;">
+Porque sabemos que construir o remodelar es una gran decisión.  
+En <strong>Multicasas Marfe</strong> te ofrecemos un servicio integral, sin complicaciones ni sorpresas, donde cada detalle está pensado para darte <strong>calidad, confianza y resultados que superan expectativas</strong>.
+</p>
+
+</section>
+
+<!-- MODAL -->
+<div id="modal" class="modal" onclick="closeModal()">
+<img id="modal-img">
+</div>
+
+<!-- CONTACTO -->
+<section id="contacto" class="section contact">
+<h2>Contáctanos</h2>
+<p>📞 960860902 / 937171275</p>
+<p>📧 Marfe.vf@gmail.com</p>
+</section>
+
+<a class="whatsapp" href="https://wa.me/51960860902">
+<i class="fab fa-whatsapp"></i>
+</a>
+
+<footer style="background:black;color:white;text-align:center;padding:15px;">
+© 2026 Multicasas Marfe
+</footer>
+
+<script>
+function openModal(src){
+document.getElementById("modal").style.display="flex";
+document.getElementById("modal-img").src=src;
+}
+
+function closeModal(){
+document.getElementById("modal").style.display="none";
+}
+</script>
+
+</body>
+</html>
+<style>
+:root{
+--verde:#1f3d2b;
+--verde-sec:#2e5d3a;
+--dorado:#c8a96a;
+--gris:#f5f5f5;
+--blanco:#ffffff;
+}
+
+body{
+margin:0;
+font-family:'Segoe UI', sans-serif;
+background:var(--gris);
+scroll-behavior:smooth;
+}
+
+/* HEADER */
+header{
+background:linear-gradient(135deg,var(--verde),#16261b);
+color:white;
+padding:25px;
+text-align:center;
+box-shadow:0 4px 10px rgba(0,0,0,0.3);
+}
+
+/* NAV */
+nav{
+background:#16261b;
+padding:12px;
+text-align:center;
+}
+nav a{
+color:white;
+margin:15px;
+text-decoration:none;
+font-weight:600;
+transition:0.3s;
+}
+nav a:hover{
+color:var(--dorado);
+}
+
+/* HERO */
+.hero{
+background:linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.6)),
+url('https://images.unsplash.com/photo-1503387762-592deb58ef4e') center/cover;
+color:white;
+padding:160px 20px;
+text-align:center;
+}
+.hero h1{
+font-size:48px;
+}
+.hero p{
+font-size:20px;
+color:#ddd;
+}
+
+/* SECCIONES */
+.section{
+padding:70px 20px;
+text-align:center;
+}
+
+/* TITULOS */
+h2{
+color:var(--verde);
+}
+
+/* TARJETAS */
+.cards{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:20px;
+}
+
+.card{
+background:white;
+padding:30px;
+width:260px;
+border-radius:12px;
+box-shadow:0 6px 20px rgba(0,0,0,0.1);
+transition:0.4s;
+border-top:4px solid var(--dorado);
+}
+.card:hover{
+transform:translateY(-10px);
+box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+.icon{
+font-size:35px;
+color:var(--dorado);
+margin-bottom:10px;
+}
+
+/* GALERIA */
+.gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:20px;
+}
+
+.item{
+position:relative;
+overflow:hidden;
+border-radius:12px;
+cursor:pointer;
+box-shadow:0 4px 15px rgba(0,0,0,0.2);
+}
+
+.item img{
+width:100%;
+height:230px;
+object-fit:cover;
+transition:0.4s;
+}
+
+.item:hover img{
+transform:scale(1.1);
+}
+
+.item span{
+position:absolute;
+bottom:0;
+width:100%;
+background:linear-gradient(to top,rgba(0,0,0,0.8),transparent);
+color:white;
+padding:12px;
+font-weight:500;
+}
+
+/* MODAL */
+.modal{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.9);
+justify-content:center;
+align-items:center;
+}
+
+.modal img{
+max-width:90%;
+max-height:90%;
+border-radius:10px;
+}
+
+/* CONTACTO */
+.contact{
+background:white;
+}
+
+/* WHATSAPP */
+.whatsapp{
+position:fixed;
+bottom:20px;
+right:20px;
+background:var(--dorado);
+color:white;
+padding:15px;
+border-radius:50%;
+font-size:22px;
+text-decoration:none;
+box-shadow:0 4px 15px rgba(0,0,0,0.3);
+transition:0.3s;
+}
+.whatsapp:hover{
+transform:scale(1.1);
+background:#b89655;
+}
+
+/* FOOTER */
+footer{
+background:#111;
+color:#ccc;
+text-align:center;
+padding:20px;
+}
+</style>
